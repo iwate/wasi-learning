@@ -1,0 +1,21 @@
+(component
+  (%import $io "deps/wasi/io.wit")
+  (%import $cli "deps/wasi/cli.wit")
+
+  (%memory)
+
+  (%component $app
+    (func (export "run") (result i32)
+      (%call $io.streams.output-stream#write
+        (%call $cli.stdout.get-stdout)
+        "Hello, World!\n"
+      )
+      0
+    )
+  )
+
+  (instance 
+    (export "wasi:cli/run@0.2.7") 
+    (%instantiate $app)
+  )
+)

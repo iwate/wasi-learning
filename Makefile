@@ -14,4 +14,4 @@ cat:
 	wasmtime run --dir=. 04_file/cat.wat ./04_file/cat.wat
 
 build:
-	dotnet run --project tools/Preprocessor/Preprocessor.fsproj
+	cargo build --manifest-path tools/preprocessor/Cargo.toml
