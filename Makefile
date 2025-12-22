@@ -15,3 +15,6 @@ cat:
 
 build:
 	cargo build --manifest-path tools/preprocessor/Cargo.toml
+
+example: build
+	$(MAKE) -C tools/preprocessor/examples/helloworld build

@@ -1,6 +1,8 @@
 use std::env;
 use std::fs;
 use std::process;
+use std::path::Path;
+use wit_parser::Resolve;
 
 /// AST node for S-expressions
 #[derive(Debug, Clone, PartialEq)]
@@ -223,7 +225,7 @@ fn print_ast(exprs: &[SExpr], indent: usize) {
     }
 }
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
 
     if args.len() < 2 {
@@ -253,4 +255,23 @@ fn main() {
             process::exit(1);
         }
     }
+
+    let dir_path = Path::new(file_path)
+        .parent()
+        .unwrap_or(Path::new("."));
+    
+    let mut resolve = Resolve::new();
+
+    resolve.all_features = true;
+    // ディレクトリを指定すると、その中の wit ファイルと
+    // deps/ 以下の依存パッケージを自動的に走査してパースします。
+    // 依存関係にあるパッケージ (deps/...) が先にロードされ、
+    // その後にメインのパッケージが解決されます。
+    let (_, _paths) = resolve.push_dir(dir_path.join("wit"))?;
+
+    for (_, package) in resolve.packages.iter() {
+        println!("Loaded package: {}", package.name);
+    }
+    
+    Ok(())
 }
