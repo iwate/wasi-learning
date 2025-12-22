@@ -269,8 +269,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // その後にメインのパッケージが解決されます。
     let (_, _paths) = resolve.push_dir(dir_path.join("wit"))?;
 
-    for (_, package) in resolve.packages.iter() {
-        println!("Loaded package: {}", package.name);
+    for (package_id, package) in resolve.packages.iter() {
+        println!("Loaded package: {:?} {}", package_id, package.name);
     }
     
     Ok(())

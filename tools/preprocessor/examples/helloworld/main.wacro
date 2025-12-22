@@ -1,6 +1,6 @@
 (component
-  (%import $io "deps/wasi/io.wit")
-  (%import $cli "deps/wasi/cli.wit")
+  (%import $io "wasi:io@0.2.7")
+  (%import $cli "wasi:cli@0.2.7")
 
   (%memory)
 
